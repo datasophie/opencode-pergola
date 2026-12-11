@@ -1,0 +1,24 @@
+version: v1
+
+components:
+- name: opencode
+  docker:
+    file: Dockerfile
+    platform:
+    - arch: amd64
+    - arch: arm64
+  user: "1000:1000"
+  ports:
+  - 4096
+  ingresses:
+  - host: web
+    path: /
+    port: 4096
+  storage:
+  - name: home
+    path: /home/opencode
+    size: 20Gi
+  env:
+  # without a password opencode generates a new one on every start
+  - name: OPENCODE_PASSWORD
+    config-ref: OPENCODE_PASSWORD
