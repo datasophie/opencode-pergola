@@ -17,7 +17,7 @@ components:
   storage:
   - name: home
     path: /home/opencode
-    size: 20Gi
+    size: 8Gi
   env:
   # without a password opencode generates a new one on every start
   - name: OPENCODE_PASSWORD
